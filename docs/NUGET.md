@@ -8,7 +8,7 @@ Engine-agnostic [Model Context Protocol](https://modelcontextprotocol.io/) serve
 - [Godot-MCP](https://github.com/IvanMurzak/Godot-MCP) — Godot Editor & games
 - [Unreal-MCP](https://github.com/IvanMurzak/Unreal-MCP) — Unreal Editor & games
 
-It is a thin host over the NuGet packages [`com.IvanMurzak.McpPlugin.Server`](https://www.nuget.org/packages/com.IvanMurzak.McpPlugin.Server) and [`com.IvanMurzak.ReflectorNet`](https://www.nuget.org/packages/com.IvanMurzak.ReflectorNet), where all the real server logic lives. The server bridges MCP clients (Claude, Cursor, Copilot, …) and an engine plugin over SignalR:
+It is a thin host over the NuGet package [`com.IvanMurzak.McpPlugin.Server`](https://www.nuget.org/packages/com.IvanMurzak.McpPlugin.Server), where all the real server logic lives. The server bridges MCP clients (Claude, Cursor, Copilot, …) and an engine plugin over SignalR:
 
 ```
 MCP client  <->  gamedev-mcp-server  <-> (SignalR) <->  engine plugin (Unity / Godot / Unreal)
@@ -80,11 +80,11 @@ Write a pinned, URL-only MCP client config for an AI agent from the terminal: `g
 
 ## Compatibility
 
-| GameDev-MCP-Server | McpPlugin.Server | ReflectorNet | Engine plugins |
-| --- | --- | --- | --- |
-| 9.2.5 and newer ([latest release](https://github.com/IvanMurzak/GameDev-MCP-Server/releases/latest)) | 8.x | 5.x | engine plugins on McpPlugin 8.x |
-| 9.2.4 (last 7.x) | 7.5.2 | 5.4.0 | engine plugins on McpPlugin 7.x |
-| 8.0.3 (legacy) | 6.11.0 | 5.3.1 | engine plugins on McpPlugin 6.x |
+| GameDev-MCP-Server | McpPlugin.Server | Engine plugins |
+| --- | --- | --- |
+| 9.2.5 and newer ([latest release](https://github.com/IvanMurzak/GameDev-MCP-Server/releases/latest)) | 8.x | engine plugins on McpPlugin 8.x |
+| 9.2.4 (last 7.x) | 7.5.2 | engine plugins on McpPlugin 7.x |
+| 8.0.3 (legacy) | 6.11.0 | engine plugins on McpPlugin 6.x |
 
 Server releases `9.2.5` and newer build against McpPlugin 8.x; `9.0.0`–`9.2.4` build against McpPlugin 7.x (the instance-metadata handshake + `oauth` mode), and McpPlugin 6.x plugins pair with the `8.0.3` line. For the exact pins of an intermediate version see its entry on [Releases](https://github.com/IvanMurzak/GameDev-MCP-Server/releases).
 
