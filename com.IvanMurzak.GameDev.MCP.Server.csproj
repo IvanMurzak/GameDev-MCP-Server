@@ -67,7 +67,7 @@
 
     TEMPORARY PRE-RELEASE PINS (owner rule: between test waves the libraries are integrated without a
     release): com.IvanMurzak.McpPlugin.Server + com.IvanMurzak.McpPlugin (+ their McpPlugin.Common
-    dependency) 8.26.2-dev.218c1cc are packed from MCP-Plugin-dotnet integration/rn-retire 218c1cc and committed under
+    dependency) 8.26.2-dev.cfb99ed are packed from MCP-Plugin-dotnet integration/rn-retire cfb99ed and committed under
     prerelease-packages/; the repo-root Directory.Build.props adds that folder as a restore source for every
     project here (host, tests, Docker build). Since that version com.IvanMurzak.ReflectorNet is no longer a
     dependency: what the server needs of it is part of McpPlugin.Common (its namespaces are unchanged).
@@ -76,14 +76,14 @@
     exception from .gitignore.
   -->
   <ItemGroup Condition="'$(UseLocalMcpPlugin)' != 'true'">
-    <PackageReference Include="com.IvanMurzak.McpPlugin.Server" Version="8.26.2-dev.218c1cc" />
+    <PackageReference Include="com.IvanMurzak.McpPlugin.Server" Version="8.26.2-dev.cfb99ed" />
     <!--
       Base McpPlugin package: the McpPlugin.Server package does NOT depend on it, but it hosts the
       shared AI-agent configurator registry (AiAgentConfiguratorRegistry) + ProjectIdentity /
       ProjectMarker primitives the `configure` subcommand consumes from the terminal. Pinned in
       lockstep with McpPlugin.Server.
     -->
-    <PackageReference Include="com.IvanMurzak.McpPlugin" Version="8.26.2-dev.218c1cc" />
+    <PackageReference Include="com.IvanMurzak.McpPlugin" Version="8.26.2-dev.cfb99ed" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(UseLocalMcpPlugin)' == 'true'">
