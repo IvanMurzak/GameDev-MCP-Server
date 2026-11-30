@@ -35,8 +35,8 @@ dotnet run --project com.IvanMurzak.GameDev.MCP.Server.csproj -- --client-transp
 
 ## Versioning / releases
 
-- `<Version>` in the csproj + `server.json` move together. Keep the McpPlugin
-  pins in lockstep with the engine plugins (Compatibility table in `docs/compatibility.md`).
+- `<Version>` in the csproj + `server.json` move together. Keep the McpPlugin pins in
+  lockstep with the engine plugins (Compatibility table in `docs/compatibility.md`).
 - Between test waves McpPlugin is integrated unreleased: `<version>-dev.<sha>` packages committed under
   `prerelease-packages/`, fed to every restore by `Directory.Build.props` (and copied by the Dockerfile).
   Before a release, pin published versions, delete both, and drop their Dockerfile COPY lines and the
