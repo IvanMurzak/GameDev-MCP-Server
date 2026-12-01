@@ -6,8 +6,7 @@ FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
 # Copy main project file, plus the temporary pre-release McpPlugin feed the restore reads (Directory.Build.props)
-COPY ["com.IvanMurzak.GameDev.MCP.Server.csproj", "Directory.Build.props", "."]
-COPY ["prerelease-packages/", "prerelease-packages/"]
+COPY ["com.IvanMurzak.GameDev.MCP.Server.csproj", "."]
 
 # Restore dependencies
 RUN dotnet restore "com.IvanMurzak.GameDev.MCP.Server.csproj"
