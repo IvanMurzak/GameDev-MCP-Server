@@ -17,7 +17,7 @@ _spec.loader.exec_module(guard)
 
 HOST = "com.IvanMurzak.GameDev.MCP.Server.csproj"
 PUBLISHED = {
-    "com.ivanmurzak.reflectornet": ["5.4.0", "5.5.0"],
+    "nlog.web.aspnetcore": ["5.4.0", "5.5.0"],
     "com.ivanmurzak.mcpplugin": ["8.13.0", "8.13.1"],
     "com.ivanmurzak.mcpplugin.server": ["8.13.0", "8.13.1"],
     "r3": ["1.3.0"],
@@ -67,7 +67,7 @@ def csproj(mcp_plugin="8.13.1"):
             <UseLocalMcpPlugin Condition="'$(UseLocalMcpPlugin)' == ''">false</UseLocalMcpPlugin>
           </PropertyGroup>
           <ItemGroup Condition="'$(UseLocalMcpPlugin)' != 'true'">
-            <PackageReference Include="com.IvanMurzak.ReflectorNet" Version="5.5.0" />
+            <PackageReference Include="NLog.Web.AspNetCore" Version="5.5.0" />
             <PackageReference Include="com.IvanMurzak.McpPlugin.Server" Version="{mcp_plugin}" />
             <PackageReference Include="com.IvanMurzak.McpPlugin" Version="{mcp_plugin}" />
           </ItemGroup>
@@ -119,7 +119,7 @@ class GuardTests(unittest.TestCase):
         Fixture(self.root)
         pins, problems = guard.run(self.root, fake_registry())
         self.assertEqual([], problems)
-        self.assertEqual({("com.IvanMurzak.ReflectorNet", "5.5.0"), ("com.IvanMurzak.McpPlugin.Server", "8.13.1"),
+        self.assertEqual({("NLog.Web.AspNetCore", "5.5.0"), ("com.IvanMurzak.McpPlugin.Server", "8.13.1"),
                           ("com.IvanMurzak.McpPlugin", "8.13.1"), ("R3", "1.3.0")},
                          {(p.package, p.version) for p in pins})
 
@@ -160,14 +160,14 @@ class GuardTests(unittest.TestCase):
               <PropertyGroup Condition="'$(Configuration)' == 'Debug'"><McpVersion>8.13.1</McpVersion></PropertyGroup>
               <ItemGroup>
                 <PackageReference Include="com.IvanMurzak.McpPlugin.Server" Version="$(McpVersion)" />
-                <PackageReference Include="com.IvanMurzak.ReflectorNet"><Version>$(Missing)</Version></PackageReference>
+                <PackageReference Include="NLog.Web.AspNetCore"><Version>$(Missing)</Version></PackageReference>
               </ItemGroup>
             </Project>
             """))
         problems = self.problems()
         # A property set under different Conditions: every value it may take is checked.
         self.assertIn((HOST, "com.IvanMurzak.McpPlugin.Server 8.14.0-dev.1 is a pre-release version"), problems)
-        self.assertIn((HOST, "com.IvanMurzak.ReflectorNet: cannot resolve version '$(Missing)'"), problems)
+        self.assertIn((HOST, "NLog.Web.AspNetCore: cannot resolve version '$(Missing)'"), problems)
         self.assertEqual(2, len(problems))
 
     def test_version_property_from_directory_build_props(self):

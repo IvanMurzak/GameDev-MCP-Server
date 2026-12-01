@@ -2,7 +2,7 @@
 
 Engine-agnostic C# ASP.NET Core MCP server shared by the Unity-MCP, Godot-MCP and Unreal-MCP engine
 plugins. Thin host (`src/Program.cs`) over the NuGet packages `com.IvanMurzak.McpPlugin.Server` +
-`com.IvanMurzak.ReflectorNet` — ALL real server logic lives in those packages; this repo contains no
+`com.IvanMurzak.McpPlugin` — ALL real server logic lives in those packages; this repo contains no
 engine-specific code. Distributed as standalone executables (`gamedev-mcp-server-<rid>.zip`), a
 Docker image (`aigamedeveloper/mcp-server`), and a global dotnet tool on NuGet
 (`com.IvanMurzak.GameDev.MCP.Server`, command `gamedev-mcp-server`).
@@ -20,7 +20,7 @@ dotnet run --project com.IvanMurzak.GameDev.MCP.Server.csproj -- --client-transp
 - All-platform self-contained publish: `python build/build_all.py [Debug|Release] [rid ...]` (stdlib
   Python 3.9+, any OS; `--no-zip`, then `--zip-only` after code-signing). It anchors `publish/` to the
   repo root, so any cwd works. No PowerShell in this repo: workflow steps call Python.
-- Local dev against sibling MCP-Plugin-dotnet/ReflectorNet checkouts: `dotnet build -p:UseLocalMcpPlugin=true`.
+- Local dev against a sibling MCP-Plugin-dotnet checkout: `dotnet build -p:UseLocalMcpPlugin=true`.
 
 ## Layout
 
@@ -35,8 +35,8 @@ dotnet run --project com.IvanMurzak.GameDev.MCP.Server.csproj -- --client-transp
 
 ## Versioning / releases
 
-- `<Version>` in the csproj + `server.json` move together. Keep the McpPlugin.Server / ReflectorNet
-  pins in lockstep with the engine plugins (Compatibility table in `docs/compatibility.md`).
+- `<Version>` in the csproj + `server.json` move together. Keep the McpPlugin pins in
+  lockstep with the engine plugins (Compatibility table in `docs/compatibility.md`).
 - Between test waves McpPlugin is integrated unreleased: `<version>-dev.<sha>` packages committed under
   `prerelease-packages/`, fed to every restore by `Directory.Build.props` (and copied by the Dockerfile).
   Before a release, pin published versions, delete both, and drop their Dockerfile COPY lines and the
@@ -61,4 +61,4 @@ dotnet run --project com.IvanMurzak.GameDev.MCP.Server.csproj -- --client-transp
   - `deploy_nuget.yml` packs the global tool and pushes it to NuGet via Trusted Publishing (OIDC,
     `NuGet/login@v1` as `IvanMurzak`, no stored API key). The login runs inside this reusable
     workflow, so the NuGet.org policy bound to `IvanMurzak/GameDev-MCP-Server` must accept that
-    invocation (ReflectorNet already publishes the same way from a `deploy.yml` called by `release.yml`).
+    invocation (MCP-Plugin-dotnet already publishes the same way from a `deploy.yml` called by `release.yml`).

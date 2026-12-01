@@ -2,13 +2,13 @@
 
 [← README](../README.md) · [Configuration](configuration.md) · [Hosting and authentication](hosting.md)
 
-The server is built on [`com.IvanMurzak.McpPlugin.Server`](https://www.nuget.org/packages/com.IvanMurzak.McpPlugin.Server) and [`com.IvanMurzak.ReflectorNet`](https://www.nuget.org/packages/com.IvanMurzak.ReflectorNet); the engine plugins are built on the McpPlugin family too. Pick the server line that matches the McpPlugin major version of your plugin. The plugins pin and download their server version themselves.
+The server is built on [`com.IvanMurzak.McpPlugin.Server`](https://www.nuget.org/packages/com.IvanMurzak.McpPlugin.Server); the engine plugins are built on the McpPlugin family too. Pick the server line that matches the McpPlugin major version of your plugin. The plugins pin and download their server version themselves.
 
-| GameDev-MCP-Server | McpPlugin.Server | ReflectorNet | Engine plugins |
-| --- | --- | --- | --- |
-| **9.2.5 and newer** ([latest release](https://github.com/IvanMurzak/GameDev-MCP-Server/releases/latest)) | 8.x | 5.x | on McpPlugin **8.x** |
-| 9.2.4 (last 7.x) | 7.5.2 | 5.4.0 | on McpPlugin **7.x** |
-| 8.0.3 (legacy) | 6.11.0 | 5.3.1 | on McpPlugin **6.x** |
+| GameDev-MCP-Server | McpPlugin.Server | Engine plugins |
+| --- | --- | --- |
+| **9.2.5 and newer** ([latest release](https://github.com/IvanMurzak/GameDev-MCP-Server/releases/latest)) | 8.x | on McpPlugin **8.x** |
+| 9.2.4 (last 7.x) | 7.5.2 | on McpPlugin **7.x** |
+| 8.0.3 (legacy) | 6.11.0 | on McpPlugin **6.x** |
 
 Server `9.2.5` and newer build against McpPlugin **8.x**; `9.0.0`–`9.2.4` build against **7.x**; McpPlugin 6.x plugins pair with the `8.0.3` line. The exact pins of any other version are in its entry on [Releases](https://github.com/IvanMurzak/GameDev-MCP-Server/releases).
 

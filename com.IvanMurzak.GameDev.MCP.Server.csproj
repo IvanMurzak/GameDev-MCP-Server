@@ -53,7 +53,7 @@
   <!--
     Local development toggle: build with /p:UseLocalMcpPlugin=true to reference
     MCP-Plugin-dotnet source instead of NuGet packages (expects MCP-Plugin-dotnet
-    and ReflectorNet checked out as sibling folders, as in the infra workspace).
+    checked out as a sibling folder, as in the infra workspace).
     Useful for verifying cross-project changes before publishing.
   -->
   <PropertyGroup>
@@ -65,30 +65,30 @@
     engine-specific server code in this repository. Keep these pins in lockstep
     with the engine plugins (Unity-MCP / Godot-MCP / Unreal-MCP).
 
-    The McpPlugin and ReflectorNet pins move together. Cascade release (train t-2026-10-30-03): the
-    8.14.0-dev.71fa5c1 / 5.5.1-dev.ec3702e pre-release pins became the published McpPlugin 8.14.0 and
-    ReflectorNet 5.5.1; prerelease-packages/, Directory.Build.props and their Dockerfile COPY lines are gone.
-    9.3.1: McpPlugin 8.15.0 (a tool that throws on the request's content is HTTP 422 on the direct endpoint, not 500).
-    9.3.2: no pin change; first release carrying the MCP registry ownership proof (mcp-name in the NuGet readme, Docker label).
-    9.4.4 (train t-2026-11-09-04): the 8.20.1-dev.22d8341 pre-release pins became the published McpPlugin 8.21.0;
-    the pre-release feed (prerelease-packages/, Directory.Build.props, Dockerfile COPY) is gone again.
+    TEMPORARY PRE-RELEASE PINS (owner rule: between test waves the libraries are integrated without a
+    release): com.IvanMurzak.McpPlugin.Server + com.IvanMurzak.McpPlugin (+ their McpPlugin.Common
+    dependency) 8.26.2-dev.cfb99ed are packed from MCP-Plugin-dotnet integration/rn-retire cfb99ed and committed under
+    prerelease-packages/; the repo-root Directory.Build.props adds that folder as a restore source for every
+    project here (host, tests, Docker build). Since that version com.IvanMurzak.ReflectorNet is no longer a
+    dependency: what the server needs of it is part of McpPlugin.Common (its namespaces are unchanged).
+    At the release: set the published McpPlugin version, delete prerelease-packages/ and
+    Directory.Build.props, and drop their COPY lines from the Dockerfile and the !prerelease-packages
+    exception from .gitignore.
   -->
   <ItemGroup Condition="'$(UseLocalMcpPlugin)' != 'true'">
-    <PackageReference Include="com.IvanMurzak.ReflectorNet" Version="5.7.0" />
-    <PackageReference Include="com.IvanMurzak.McpPlugin.Server" Version="8.26.1" />
+    <PackageReference Include="com.IvanMurzak.McpPlugin.Server" Version="8.26.2-dev.cfb99ed" />
     <!--
       Base McpPlugin package: the McpPlugin.Server package does NOT depend on it, but it hosts the
       shared AI-agent configurator registry (AiAgentConfiguratorRegistry) + ProjectIdentity /
       ProjectMarker primitives the `configure` subcommand consumes from the terminal. Pinned in
       lockstep with McpPlugin.Server.
     -->
-    <PackageReference Include="com.IvanMurzak.McpPlugin" Version="8.26.1" />
+    <PackageReference Include="com.IvanMurzak.McpPlugin" Version="8.26.2-dev.cfb99ed" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(UseLocalMcpPlugin)' == 'true'">
     <ProjectReference Include="./../MCP-Plugin-dotnet/McpPlugin.Server/McpPlugin.Server.csproj" />
     <ProjectReference Include="./../MCP-Plugin-dotnet/McpPlugin/McpPlugin.csproj" />
-    <ProjectReference Include="./../ReflectorNet/ReflectorNet/ReflectorNet.csproj" />
   </ItemGroup>
 
   <ItemGroup>
