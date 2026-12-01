@@ -5,7 +5,7 @@
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
-# Copy main project file, plus the temporary pre-release McpPlugin feed the restore reads (Directory.Build.props)
+# Copy main project file
 COPY ["com.IvanMurzak.GameDev.MCP.Server.csproj", "."]
 
 # Restore dependencies

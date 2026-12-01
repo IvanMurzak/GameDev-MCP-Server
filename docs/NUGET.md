@@ -82,11 +82,12 @@ Write a pinned, URL-only MCP client config for an AI agent from the terminal: `g
 
 | GameDev-MCP-Server | McpPlugin.Server | Engine plugins |
 | --- | --- | --- |
-| 9.2.5 and newer ([latest release](https://github.com/IvanMurzak/GameDev-MCP-Server/releases/latest)) | 8.x | engine plugins on McpPlugin 8.x |
+| 9.7.0 and newer ([latest release](https://github.com/IvanMurzak/GameDev-MCP-Server/releases/latest)) | 9.x | engine plugins on McpPlugin 9.x (and 8.x) |
+| 9.2.5 – 9.6.5 | 8.x | engine plugins on McpPlugin 8.x |
 | 9.2.4 (last 7.x) | 7.5.2 | engine plugins on McpPlugin 7.x |
 | 8.0.3 (legacy) | 6.11.0 | engine plugins on McpPlugin 6.x |
 
-Server releases `9.2.5` and newer build against McpPlugin 8.x; `9.0.0`–`9.2.4` build against McpPlugin 7.x (the instance-metadata handshake + `oauth` mode), and McpPlugin 6.x plugins pair with the `8.0.3` line. For the exact pins of an intermediate version see its entry on [Releases](https://github.com/IvanMurzak/GameDev-MCP-Server/releases).
+Server releases `9.7.0` and newer build against McpPlugin 9.x (the protocol of 8.x plugins is unchanged); `9.2.5`–`9.6.5` build against McpPlugin 8.x; `9.0.0`–`9.2.4` build against McpPlugin 7.x (the instance-metadata handshake + `oauth` mode), and McpPlugin 6.x plugins pair with the `8.0.3` line. For the exact pins of an intermediate version see its entry on [Releases](https://github.com/IvanMurzak/GameDev-MCP-Server/releases).
 
 ## Links
 
