@@ -6,11 +6,12 @@ The server is built on [`com.IvanMurzak.McpPlugin.Server`](https://www.nuget.org
 
 | GameDev-MCP-Server | McpPlugin.Server | Engine plugins |
 | --- | --- | --- |
-| **9.2.5 and newer** ([latest release](https://github.com/IvanMurzak/GameDev-MCP-Server/releases/latest)) | 8.x | on McpPlugin **8.x** |
+| **9.7.0 and newer** ([latest release](https://github.com/IvanMurzak/GameDev-MCP-Server/releases/latest)) | 9.x | on McpPlugin **9.x** (and 8.x) |
+| 9.2.5 – 9.6.5 | 8.x | on McpPlugin **8.x** |
 | 9.2.4 (last 7.x) | 7.5.2 | on McpPlugin **7.x** |
 | 8.0.3 (legacy) | 6.11.0 | on McpPlugin **6.x** |
 
-Server `9.2.5` and newer build against McpPlugin **8.x**; `9.0.0`–`9.2.4` build against **7.x**; McpPlugin 6.x plugins pair with the `8.0.3` line. The exact pins of any other version are in its entry on [Releases](https://github.com/IvanMurzak/GameDev-MCP-Server/releases).
+Server `9.7.0` and newer build against McpPlugin **9.x** (the protocol of 8.x plugins is unchanged); `9.2.5`–`9.6.5` build against **8.x**; `9.0.0`–`9.2.4` build against **7.x**; McpPlugin 6.x plugins pair with the `8.0.3` line. The exact pins of any other version are in its entry on [Releases](https://github.com/IvanMurzak/GameDev-MCP-Server/releases).
 
 ## Behavior that depends on the plugin version
 

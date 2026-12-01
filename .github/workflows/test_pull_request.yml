@@ -188,6 +188,9 @@ jobs:
               return cf._library_versions(json.load(open(path, encoding="utf-8-sig")))
           host = libs("obj/project.assets.json")
           tests = libs("tests/GameDev.MCP.Server.Tests/obj/project.assets.json")
+          pinned = open("com.IvanMurzak.GameDev.MCP.Server.csproj", encoding="utf-8-sig").read()
+          # A producer's sibling package the server neither pins nor reaches (McpPlugin.Rql) proves nothing.
+          rows = [r for r in rows if '"%s"' % r["package_id"] in pinned or r["package_id"] in host or r["package_id"] in tests]
           bad = 0 if rows else 1
           if not rows:
               print("chain: FAIL the override forced no NuGet package, nothing to prove")

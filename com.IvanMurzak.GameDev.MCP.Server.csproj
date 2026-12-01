@@ -13,7 +13,7 @@
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>gamedev-mcp-server</ToolCommandName>
     <PackageId>com.IvanMurzak.GameDev.MCP.Server</PackageId>
-    <Version>9.6.5</Version>
+    <Version>9.7.0</Version>
     <Authors>Ivan Murzak</Authors>
     <Company>Ivan Murzak</Company>
     <Copyright>Copyright © 2026 Ivan Murzak</Copyright>
@@ -65,25 +65,18 @@
     engine-specific server code in this repository. Keep these pins in lockstep
     with the engine plugins (Unity-MCP / Godot-MCP / Unreal-MCP).
 
-    TEMPORARY PRE-RELEASE PINS (owner rule: between test waves the libraries are integrated without a
-    release): com.IvanMurzak.McpPlugin.Server + com.IvanMurzak.McpPlugin (+ their McpPlugin.Common
-    dependency) 8.26.2-dev.cfb99ed are packed from MCP-Plugin-dotnet integration/rn-retire cfb99ed and committed under
-    prerelease-packages/; the repo-root Directory.Build.props adds that folder as a restore source for every
-    project here (host, tests, Docker build). Since that version com.IvanMurzak.ReflectorNet is no longer a
-    dependency: what the server needs of it is part of McpPlugin.Common (its namespaces are unchanged).
-    At the release: set the published McpPlugin version, delete prerelease-packages/ and
-    Directory.Build.props, and drop their COPY lines from the Dockerfile and the !prerelease-packages
-    exception from .gitignore.
+    com.IvanMurzak.ReflectorNet is no longer a dependency: what the server needs of it is part of
+    McpPlugin.Common since 9.0.0 (its namespaces are unchanged).
   -->
   <ItemGroup Condition="'$(UseLocalMcpPlugin)' != 'true'">
-    <PackageReference Include="com.IvanMurzak.McpPlugin.Server" Version="8.26.2-dev.cfb99ed" />
+    <PackageReference Include="com.IvanMurzak.McpPlugin.Server" Version="9.0.0" />
     <!--
       Base McpPlugin package: the McpPlugin.Server package does NOT depend on it, but it hosts the
       shared AI-agent configurator registry (AiAgentConfiguratorRegistry) + ProjectIdentity /
       ProjectMarker primitives the `configure` subcommand consumes from the terminal. Pinned in
       lockstep with McpPlugin.Server.
     -->
-    <PackageReference Include="com.IvanMurzak.McpPlugin" Version="8.26.2-dev.cfb99ed" />
+    <PackageReference Include="com.IvanMurzak.McpPlugin" Version="9.0.0" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(UseLocalMcpPlugin)' == 'true'">
