@@ -36,7 +36,7 @@ table does not mark as "not run" as "may have run".
 | 400 | Any other 400: the tool returned an error result, or threw `ArgumentException` / `JsonException` | It may have | No |
 | 401 | Missing or invalid Bearer token (`token` / `oauth` modes) | No | With a valid token |
 | 404 | Unknown tool, or the session is pinned to a project whose editor is not connected | No | After fixing the name or connecting the project |
-| 404, 409 | A hand-written tool threw `KeyNotFoundException` / `FileNotFoundException` (404) or `InvalidOperationException` (409); 409 also: `select_engine_instance` matched several instances | It may have (no, for `select_engine_instance`) | No |
+| 404, 409 | A hand-written tool threw `KeyNotFoundException` / `FileNotFoundException` (404) or `InvalidOperationException` (409); 409 also: `select_engine_instance` refused the selection (several matches, or a pinned session) | It may have (no, for `select_engine_instance`) | No |
 | 422 | The tool ran and failed on what the request asked (code that does not compile, an operation the target cannot do). Plugins before McpPlugin 8.15.0 answer 500 instead | **Yes** | **No**: change the request |
 | 500 | A fault in the tool or the plugin (an unexpected exception, a result that cannot be serialized) | Yes, or partly | No |
 | 500 | `Failed to read the request body.` | No | Yes |
