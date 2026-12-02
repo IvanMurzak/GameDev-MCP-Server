@@ -80,6 +80,7 @@ More options, logging and the `configure` command: [docs/configuration.md](https
 - [Configuration](https://github.com/IvanMurzak/GameDev-MCP-Server/blob/main/docs/configuration.md) — every option, logs, `configure --agent`
 - [Hosting and authentication](https://github.com/IvanMurzak/GameDev-MCP-Server/blob/main/docs/hosting.md) — `none` / `token` / `oauth`, bind and Origin rules, Docker, sessions and Redis
 - [Compatibility](https://github.com/IvanMurzak/GameDev-MCP-Server/blob/main/docs/compatibility.md) — server ↔ McpPlugin versions and plugin-dependent behavior
+- [Tool call errors and retries](https://github.com/IvanMurzak/GameDev-MCP-Server/blob/main/docs/tool-call-errors.md) — HTTP status of a failed tool call, whether the tool ran, when to retry
 
 Each [release](https://github.com/IvanMurzak/GameDev-MCP-Server/releases) entry lists its exact McpPlugin pin.
 

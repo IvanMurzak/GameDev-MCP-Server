@@ -1,6 +1,6 @@
 # Configuration
 
-[← README](../README.md) · [Hosting and authentication](hosting.md) · [Compatibility](compatibility.md)
+[← README](../README.md) · [Hosting and authentication](hosting.md) · [Compatibility](compatibility.md) · [Tool call errors](tool-call-errors.md)
 
 Each option below can be set as a command-line argument or an environment variable (the option column lists both). **CLI arguments override environment variables.** Both `--port 8080` and `--port=8080` work.
 
