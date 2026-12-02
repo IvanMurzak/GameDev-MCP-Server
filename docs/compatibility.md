@@ -1,6 +1,6 @@
 # Compatibility
 
-[← README](../README.md) · [Configuration](configuration.md) · [Hosting and authentication](hosting.md)
+[← README](../README.md) · [Configuration](configuration.md) · [Hosting and authentication](hosting.md) · [Tool call errors](tool-call-errors.md)
 
 The server is built on [`com.IvanMurzak.McpPlugin.Server`](https://www.nuget.org/packages/com.IvanMurzak.McpPlugin.Server); the engine plugins are built on the McpPlugin family too. Pick the server line that matches the McpPlugin major version of your plugin. The plugins pin and download their server version themselves.
 

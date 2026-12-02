@@ -1,6 +1,6 @@
 # Hosting and authentication
 
-[← README](../README.md) · [Configuration](configuration.md) · [Compatibility](compatibility.md)
+[← README](../README.md) · [Configuration](configuration.md) · [Compatibility](compatibility.md) · [Tool call errors](tool-call-errors.md)
 
 For local use none of this is needed: the engine plugin downloads and starts the server on loopback, and the defaults just work. Read on when you expose the server to a network or run it in a container.
 
