@@ -44,7 +44,8 @@ its side effects (created objects, written files) may exist, fully or partly.
 Rules for a client that wraps these calls:
 
 - Never resend a mutating call after 200, 422, 500, 502 or 504: the editor has already seen it.
-- Treat only 401, 404 and the "not run" 503 as safe to resend unchanged.
+- Resend only what did not run: 401 (with a valid token), 404 (once fixed), a 503 that says it did not run,
+  and a 504 that says "It was not sent".
 - A timeout of your own HTTP client is a 504 with less information: the call may still be running.
 - On MCP (`tools/call`) the same failures come back as a result with `isError: true` and the same message;
   the bracketed codes above are at the start of the message. A plugin older than McpPlugin 8.14.0 bypasses
