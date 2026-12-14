@@ -85,10 +85,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- >= 10.0.16: GHSA-jhxf-6qff-p2jg and GHSA-mr7c-36pq-2g89 (System.Text.Json DoS, 10.0.0-10.0.15),
-         on top of GHSA-334f-vvp4-7g6p / CVE-2026-70159 (SignalR.Common DoS, fixed in 10.0.13).
-         Must stay >= the SignalR.Client that McpPlugin.Server references (10.0.16 since
-         MCP-Plugin-dotnet #352), or restore fails with NU1605 (package downgrade). -->
+    <!-- >= 10.0.13: GHSA-334f-vvp4-7g6p / CVE-2026-70159 (SignalR.Common DoS).
+         Must stay >= the SignalR.Client that McpPlugin.Server references, or restore fails with
+         NU1605 (package downgrade): 10.0.16 since MCP-Plugin-dotnet #352, which raised it for the
+         System.Text.Json DoS advisories GHSA-jhxf-6qff-p2jg and GHSA-mr7c-36pq-2g89 (10.0.0-10.0.15)
+         on its net8.0/net9.0 targets. This net10.0 host gets System.Text.Json from the runtime. -->
     <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" Version="10.0.16" />
     <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="9.0.15" />
     <PackageReference Include="NLog.Web.AspNetCore" Version="6.3.0" />
