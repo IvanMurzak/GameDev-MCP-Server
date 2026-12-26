@@ -143,6 +143,19 @@ namespace com.IvanMurzak.GameDev.MCP.Server.Tests
             Assert.Null(await Handler(cache).AllowSessionMigrationAsync(As(Sub("mallory")), Id, CancellationToken.None));
         }
 
+        /// <summary>The SDK puts the session id on every response of the session, so the response alone proves nothing.</summary>
+        [Fact]
+        public async Task RepeatedInitialize_OnAContextReusedByALaterRequestOfTheSession_WritesNoRecord()
+        {
+            var later = As(); // not authenticated yet: its record would land under the ownerless key
+            later.Request.Headers[McpSessionTokenMiddleware.SessionIdHeader] = Id;
+            var cache = NewCache();
+
+            await Handler(cache).OnSessionInitializedAsync(later, Id, Init(), CancellationToken.None);
+
+            Assert.Null(await cache.GetAsync(AnonymousKey));
+        }
+
         /// <summary>
         /// With the real SDK and Kestrel: the request that minted the session is over and its context disposed, so
         /// the SDK's second call to the handler gets a context that throws on every read.
