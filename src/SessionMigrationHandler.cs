@@ -209,11 +209,29 @@ namespace com.IvanMurzak.GameDev.MCP.Server
             }
 
             // The SDK fires this again for a repeated `initialize` of a live session, with the HttpContext of the
-            // FIRST request, whose object Kestrel may by then have reused for another user's request on that
-            // connection. The record is keyed by context.User, so only the request that minted this session,
-            // recognisable by the session id the SDK puts on its response, may write it.
-            if (context.Response.Headers[McpSessionIdHeader] != sessionId)
+            // FIRST request. By then that context is disposed, or Kestrel has reused the object for another request,
+            // maybe another user's. The record is keyed by context.User, so only the request that minted this
+            // session may write it.
+            ClaimsPrincipal owner;
+            try
+            {
+                // Checked before the read, because the User getter can write to the context, and after it: once the
+                // minting request is over the check never holds again, so the user in between is the minter.
+                if (!IsMintingRequest(context, sessionId))
+                    return;
+                owner = context.User;
+                if (!IsMintingRequest(context, sessionId))
+                    return;
+            }
+            catch (Exception ex)
+            {
+                // Only a finished request's context throws here: ObjectDisposedException, or anything else (such as
+                // NullReferenceException) when read while being disposed. The repeated `initialize` must still succeed.
+                _logger.LogDebug(ex,
+                    "Repeated MCP initialize after the minting request ended; its session record is left as it is. SessionId={SessionId}",
+                    sessionId);
                 return;
+            }
 
             try
             {
@@ -221,7 +239,7 @@ namespace com.IvanMurzak.GameDev.MCP.Server
                     initializeParams,
                     McpJsonUtilities.DefaultOptions);
 
-                await _cache.SetAsync(BuildKey(sessionId, context.User), payload, _cacheEntryOptions, cancellationToken)
+                await _cache.SetAsync(BuildKey(sessionId, owner), payload, _cacheEntryOptions, cancellationToken)
                     .ConfigureAwait(false);
 
                 _logger.LogDebug(
@@ -316,6 +334,12 @@ namespace com.IvanMurzak.GameDev.MCP.Server
                 return null;
             }
         }
+
+        // The SDK puts the session id on the response of every request of the session, but only the minting request
+        // came without one.
+        private static bool IsMintingRequest(HttpContext context, string sessionId)
+            => !context.Request.Headers.ContainsKey(McpSessionIdHeader)
+                && context.Response.Headers[McpSessionIdHeader] == sessionId;
 
         // The session id pattern excludes ':', so no id can reach another owner's key.
         internal static string BuildKey(string sessionId, ClaimsPrincipal? owner)

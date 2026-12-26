@@ -143,6 +143,55 @@ namespace com.IvanMurzak.GameDev.MCP.Server.Tests
             Assert.Null(await Handler(cache).AllowSessionMigrationAsync(As(Sub("mallory")), Id, CancellationToken.None));
         }
 
+        /// <summary>The SDK puts the session id on every response of the session, so the response alone proves nothing.</summary>
+        [Fact]
+        public async Task RepeatedInitialize_OnAContextReusedByALaterRequestOfTheSession_WritesNoRecord()
+        {
+            var later = As(); // not authenticated yet: its record would land under the ownerless key
+            later.Request.Headers[McpSessionTokenMiddleware.SessionIdHeader] = Id;
+            var cache = NewCache();
+
+            await Handler(cache).OnSessionInitializedAsync(later, Id, Init(), CancellationToken.None);
+
+            Assert.Null(await cache.GetAsync(AnonymousKey));
+        }
+
+        /// <summary>
+        /// With the real SDK and Kestrel: the request that minted the session is over and its context disposed, so
+        /// the SDK's second call to the handler gets a context that throws on every read.
+        /// </summary>
+        [Fact]
+        public async Task RepeatedInitialize_AfterTheMintingRequestEnded_Succeeds_AndTheOwnerKeepsTheRecord()
+        {
+            using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(60));
+            var ct = timeout.Token;
+            var cache = NewCache();
+            var port = ServerHarness.FreePort();
+            var address = new Uri($"http://127.0.0.1:{port}/");
+            // A connection each: on one connection Kestrel hands the same context object to the second request.
+            using var firstConnection = new HttpClient { BaseAddress = address };
+            using var secondConnection = new HttpClient { BaseAddress = address };
+
+            string sessionId;
+            await using (await AuthedServer.StartAsync(cache, port, ct))
+            {
+                var minted = await Post(firstConnection, "alice", null, Initialize, ct);
+                sessionId = minted.Headers.GetValues(McpSessionTokenMiddleware.SessionIdHeader).Single();
+
+                var repeated = await Post(secondConnection, "alice", sessionId, Initialize, ct);
+                Assert.Equal(HttpStatusCode.OK, repeated.StatusCode);
+                Assert.Contains("\"protocolVersion\"", await repeated.Content.ReadAsStringAsync(ct));
+
+                Assert.Equal(HttpStatusCode.OK, (await Post(secondConnection, "alice", sessionId, ToolsList, ct)).StatusCode);
+                Assert.Equal(HttpStatusCode.Forbidden, (await Post(secondConnection, "mallory", sessionId, Initialize, ct)).StatusCode);
+            }
+
+            await using var restarted = await AuthedServer.StartAsync(cache, port, ct);
+
+            Assert.Equal(HttpStatusCode.NotFound, (await Post(secondConnection, "mallory", sessionId, ToolsList, ct)).StatusCode);
+            Assert.Equal(HttpStatusCode.OK, (await Post(secondConnection, "alice", sessionId, ToolsList, ct)).StatusCode);
+        }
+
         [Theory]
         [InlineData(TokenAuthenticationHandler.LocalTokenSessionOwner)] // auth=token: the principal holds only a UPN
         [InlineData(TokenAuthenticationHandler.OAuthNoSubjectSessionOwner)] // oauth token without sub
@@ -217,7 +266,7 @@ namespace com.IvanMurzak.GameDev.MCP.Server.Tests
             string sessionId, resultEventId;
             await using (var first = await AuthedServer.StartAsync(cache, port, ct))
             {
-                var init = await Post(http, "alice", null, new { jsonrpc = "2.0", id = 1, method = "initialize", @params = new { protocolVersion = Protocol, capabilities = new { }, clientInfo = new { name = "c", version = "1" } } }, ct);
+                var init = await Post(http, "alice", null, Initialize, ct);
                 sessionId = init.Headers.GetValues(McpSessionTokenMiddleware.SessionIdHeader).Single();
                 await Post(http, "alice", sessionId, new { jsonrpc = "2.0", method = "notifications/initialized" }, ct);
 
@@ -260,6 +309,8 @@ namespace com.IvanMurzak.GameDev.MCP.Server.Tests
             while ((line = await reader.ReadLineAsync(ct)) != null && !line.Contains(AuthedServer.Secret)) { }
             Assert.NotNull(line);
         }
+
+        static readonly object Initialize = new { jsonrpc = "2.0", id = 1, method = "initialize", @params = new { protocolVersion = Protocol, capabilities = new { }, clientInfo = new { name = "c", version = "1" } } };
 
         static readonly object ToolsList = new { jsonrpc = "2.0", id = 3, method = "tools/list", @params = new { } };
 
