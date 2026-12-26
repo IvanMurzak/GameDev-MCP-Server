@@ -211,9 +211,21 @@ namespace com.IvanMurzak.GameDev.MCP.Server
             // The SDK fires this again for a repeated `initialize` of a live session, with the HttpContext of the
             // FIRST request, whose object Kestrel may by then have reused for another user's request on that
             // connection. The record is keyed by context.User, so only the request that minted this session,
-            // recognisable by the session id the SDK puts on its response, may write it.
-            if (context.Response.Headers[McpSessionIdHeader] != sessionId)
+            // recognisable by the session id the SDK puts on its response, may write it. The user is read before that
+            // check, so a context reused in between fails the check instead of lending its new user.
+            ClaimsPrincipal owner;
+            try
+            {
+                owner = context.User;
+                if (context.Response.Headers[McpSessionIdHeader] != sessionId)
+                    return;
+            }
+            catch (ObjectDisposedException)
+            {
+                // The minting request is over and its context not reused: this is a repeated `initialize`, and the
+                // record was written by the first one.
                 return;
+            }
 
             try
             {
@@ -221,7 +233,7 @@ namespace com.IvanMurzak.GameDev.MCP.Server
                     initializeParams,
                     McpJsonUtilities.DefaultOptions);
 
-                await _cache.SetAsync(BuildKey(sessionId, context.User), payload, _cacheEntryOptions, cancellationToken)
+                await _cache.SetAsync(BuildKey(sessionId, owner), payload, _cacheEntryOptions, cancellationToken)
                     .ConfigureAwait(false);
 
                 _logger.LogDebug(
