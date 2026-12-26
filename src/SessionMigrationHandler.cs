@@ -211,8 +211,8 @@ namespace com.IvanMurzak.GameDev.MCP.Server
             // The SDK fires this again for a repeated `initialize` of a live session, with the HttpContext of the
             // FIRST request, whose object Kestrel may by then have reused for another user's request on that
             // connection. The record is keyed by context.User, so only the request that minted this session,
-            // recognisable by the session id the SDK puts on its response, may write it. The user is read before that
-            // check, so a context reused in between fails the check instead of lending its new user.
+            // recognisable by the session id the SDK puts on its response, may write it. The user is read
+            // first: a context reused in between then fails the check.
             ClaimsPrincipal owner;
             try
             {
@@ -222,8 +222,7 @@ namespace com.IvanMurzak.GameDev.MCP.Server
             }
             catch (ObjectDisposedException)
             {
-                // The minting request is over and its context not reused: this is a repeated `initialize`, and the
-                // record was written by the first one.
+                // The minting request is over: a repeated `initialize`, and the first one wrote the record.
                 return;
             }
 
